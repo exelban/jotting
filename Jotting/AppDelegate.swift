@@ -65,6 +65,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self.controller?.flush()
     }
     
+    func applicationDidHide(_ notification: Notification) {
+        self.controller?.updateActivationPolicy()
+    }
+    
+    func applicationDidUnhide(_ notification: Notification) {
+        self.controller?.updateActivationPolicy()
+    }
+    
     func applicationWillResignActive(_ notification: Notification) {
         self.controller?.flush()
     }

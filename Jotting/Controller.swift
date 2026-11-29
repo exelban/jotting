@@ -141,12 +141,16 @@ final class Controller: NSObject, NSMenuDelegate, NSMenuItemValidation {
         self.refresh()
     }
     
-    private func applyAppearanceAndAccess(_ value: Configuration) {
-        let policy: NSApplication.ActivationPolicy = value.dockIcon ? .regular : .accessory
+    func updateActivationPolicy(presentingWindow: Bool = false) {
+        let visible = !NSApp.isHidden && self.windows.values.contains { $0.window.isVisible && !$0.window.isMiniaturized }
+        let policy: NSApplication.ActivationPolicy = self.config.value.dockIcon || presentingWindow || visible ? .regular : .accessory
         if NSApp.activationPolicy() != policy {
             NSApp.setActivationPolicy(policy)
         }
-        
+    }
+    
+    private func applyAppearanceAndAccess(_ value: Configuration) {
+        self.updateActivationPolicy()
         self.menus.configure(menuBar: value.menuBar, controller: self)
         
         switch value.appearance {
@@ -228,6 +232,7 @@ final class Controller: NSObject, NSMenuDelegate, NSMenuItemValidation {
         guard self.session.state.windows.contains(where: { $0.id == id }) else {
             return
         }
+        self.updateActivationPolicy(presentingWindow: true)
         NSApp.unhide(nil)
         NSApp.activate(ignoringOtherApps: true)
         if self.windows[id] == nil {
@@ -252,6 +257,7 @@ final class Controller: NSObject, NSMenuDelegate, NSMenuItemValidation {
                 self?.active = id
                 self?.refreshTabsMenu()
             }
+            controller.onMiniaturizationChange = { [weak self] in self?.updateActivationPolicy() }
             controller.shouldClose = { [weak self] in
                 do {
                     try self?.session.closeWindow(id)
@@ -266,6 +272,7 @@ final class Controller: NSObject, NSMenuDelegate, NSMenuItemValidation {
                     return
                 }
                 self.windows.removeValue(forKey: id)
+                self.updateActivationPolicy()
                 self.removeClosedEditors()
             }
         }

@@ -41,6 +41,7 @@ final class WindowController: NSObject, NSWindowDelegate {
     
     var onCycle: ((Int) -> Void)?
     var onFocus: (() -> Void)?
+    var onMiniaturizationChange: (() -> Void)?
     var shouldClose: (() -> Bool)?
     var onClose: (() -> Void)?
     
@@ -157,6 +158,14 @@ final class WindowController: NSObject, NSWindowDelegate {
     
     func windowDidBecomeKey(_ notification: Notification) {
         self.onFocus?()
+    }
+    
+    func windowDidMiniaturize(_ notification: Notification) {
+        self.onMiniaturizationChange?()
+    }
+    
+    func windowDidDeminiaturize(_ notification: Notification) {
+        self.onMiniaturizationChange?()
     }
     
     func windowShouldClose(_ sender: NSWindow) -> Bool {

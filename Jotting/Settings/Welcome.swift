@@ -176,7 +176,7 @@ final class WelcomeView: NSView {
             self.addHeader("Launch and access", description: "Choose when Jotting starts and where its icon appears.")
             self.addSwitch(.menuBar, "Show in menu bar", "Open your scratchpad from the menu bar.")
             self.addSwitch(.launchAtLogin, "Launch at login", "Start Jotting when you sign in to your Mac.")
-            self.addSwitch(.dockIcon, "Show in Dock", "Keep Jotting’s icon in the Dock while it’s running.")
+            self.addSwitch(.dockIcon, "Show in Dock", "Keep Jotting in the Dock even when no scratchpad is visible.")
         case .appearance:
             self.addHeader("Make it yours", description: "Choose the colors, style, and line markers for your scratchpad.")
             self.addAppearanceOptions()
