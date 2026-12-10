@@ -11,7 +11,7 @@ A simple macOS scratchpad for quick plain-text notes.
 ## Features
 
 - **Quick access.** The menu bar icon or a global shortcut (Control + comma by default) brings the scratchpad forward.
-- **Autosaved notes.** Jotting keeps each note as you type, even before you give it a name. It can also open and save plain-text and Markdown files.
+- **Autosaved notes.** Jotting keeps each note as you type, even before you give it a name. It can open and save UTF-8 text files with any extension or no extension.
 - **Tabs and windows.** Each note has its own tab. Tabs can be named, reordered, or moved between windows.
 - **Custom themes.** Choose a built-in theme or create a JSON theme with your own light and dark color palettes.
 

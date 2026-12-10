@@ -13,16 +13,7 @@
             <string>Alternate</string>
             <key>LSItemContentTypes</key>
             <array>
-                <string>public.plain-text</string>
-                <string>net.daringfireball.markdown</string>
-                <string>net.ia.markdown</string>
-                <string>com.apple.log</string>
-                <string>public.json</string>
-                <string>public.yaml</string>
-                <string>public.toml</string>
-                <string>com.microsoft.ini</string>
-                <string>public.comma-separated-values-text</string>
-                <string>public.tab-separated-values-text</string>
+                <string>public.data</string>
             </array>
         </dict>
     </array>

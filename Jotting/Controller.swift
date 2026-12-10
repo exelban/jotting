@@ -11,7 +11,6 @@
 
 import AppKit
 import ServiceManagement
-import UniformTypeIdentifiers
 
 @MainActor
 final class Controller: NSObject, NSMenuDelegate, NSMenuItemValidation {
@@ -24,7 +23,6 @@ final class Controller: NSObject, NSMenuDelegate, NSMenuItemValidation {
     private var windows: [UUID: WindowController] = [:]
     private var editors: [UUID: EditorView] = [:]
     private var active: UUID
-    private lazy var noteTypes = SessionManager.noteExtensions.compactMap { UTType(filenameExtension: $0) }
     
     init(config: ConfigurationStore, session: SessionManager) {
         self.config = config
@@ -445,7 +443,6 @@ final class Controller: NSObject, NSMenuDelegate, NSMenuItemValidation {
     @objc func openNote() {
         self.focus()
         let panel = NSOpenPanel()
-        panel.allowedContentTypes = self.noteTypes
         guard panel.runModal() == .OK, let url = panel.url else {
             return
         }
@@ -485,7 +482,6 @@ final class Controller: NSObject, NSMenuDelegate, NSMenuItemValidation {
         
         let id = self.current.selected
         let panel = NSSavePanel()
-        panel.allowedContentTypes = self.noteTypes
         if let file = self.session.state.files?[id.uuidString], file != self.config.file {
             panel.directoryURL = file.deletingLastPathComponent()
             panel.nameFieldStringValue = file.lastPathComponent
